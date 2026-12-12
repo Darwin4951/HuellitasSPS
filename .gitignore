@@ -1,0 +1,25 @@
+# ===== API (.NET / Visual Studio) =====
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+# Fotos y videos subidos en pruebas locales (se conserva la carpeta vacía)
+API/src/Adopciones.Api/wwwroot/uploads/mascotas/*
+!API/src/Adopciones.Api/wwwroot/uploads/mascotas/.keep
+
+# ===== Android (Android Studio / Gradle) =====
+.gradle/
+.idea/
+.kotlin/
+.cxx/
+build/
+local.properties
+*.iml
+captures/
+.externalNativeBuild/
+
+# ===== Sistema operativo =====
+Thumbs.db
+.DS_Store

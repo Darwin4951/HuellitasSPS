@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Adopciones.Api/Adopciones.Api.csproj" />
+    <Project Path="src/Adopciones.Application/Adopciones.Application.csproj" />
+    <Project Path="src/Adopciones.Domain/Adopciones.Domain.csproj" />
+    <Project Path="src/Adopciones.Infrastructure/Adopciones.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Adopciones.Application.Tests/Adopciones.Application.Tests.csproj" />
+  </Folder>
+</Solution>

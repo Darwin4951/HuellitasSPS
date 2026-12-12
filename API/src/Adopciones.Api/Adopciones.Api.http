@@ -1,0 +1,113 @@
+@baseUrl = http://localhost:5000
+@idMascota = 1
+@archivoImagen = ./mascota.jpg
+@archivoVideo = ./mascota.mp4
+
+# Desde el emulador Android usa:
+# @baseUrl = http://10.0.2.2:5000
+
+### 1. Listar mascotas (por defecto SOLO Disponibles)
+GET {{baseUrl}}/api/mascotas?search=&page=1&pageSize=10&especieId=&tamano=&estado=
+Accept: application/json
+
+### 2. Listar mascotas (ejemplo con filtros)
+GET {{baseUrl}}/api/mascotas?search=luna&page=1&pageSize=10&especieId=1&tamano=Mediano&estado=Disponible
+Accept: application/json
+
+### 3. Obtener mascota por Id
+GET {{baseUrl}}/api/mascotas/{{idMascota}}
+Accept: application/json
+
+### 4. Crear mascota (201 + header Location)
+POST {{baseUrl}}/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Luna",
+  "especieId": 1,
+  "raza": "Mestizo",
+  "edadMeses": 12,
+  "sexo": "Hembra",
+  "tamano": "Mediano",
+  "vacunada": true,
+  "esterilizada": false,
+  "historia": "Rescatada en el sector norte. Muy tranquila y sociable."
+}
+
+### 5. Actualizar mascota
+PUT {{baseUrl}}/api/mascotas/{{idMascota}}
+Content-Type: application/json
+
+{
+  "nombre": "Luna Actualizada",
+  "especieId": 1,
+  "raza": "Labrador",
+  "edadMeses": 18,
+  "sexo": "Hembra",
+  "tamano": "Mediano",
+  "vacunada": true,
+  "esterilizada": true,
+  "historia": "Historia actualizada después de la adopción responsable."
+}
+
+### 6. Cambiar estado (400 si intenta volver de Adoptada a Disponible/Reservada)
+PATCH {{baseUrl}}/api/mascotas/{{idMascota}}/estado
+Content-Type: application/json
+
+{
+  "estado": "Adoptada"
+}
+
+### 7. Listar especies (Perro, Gato, Otro)
+GET {{baseUrl}}/api/especies
+Accept: application/json
+
+### 8. Subir imagen (JPG/PNG/WebP, máx. 5 MB, campo "archivo")
+PUT {{baseUrl}}/api/mascotas/{{idMascota}}/imagen
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="archivo"; filename="mascota.jpg"
+Content-Type: image/jpeg
+
+< {{archivoImagen}}
+
+--WebAppBoundary--
+
+### 8b. Subir imagen en Base64 (solo JPEG, sin prefijo "data:")
+PUT {{baseUrl}}/api/mascotas/{{idMascota}}/imagen-base64
+Content-Type: application/json
+
+{
+  "imagenBase64": "/9j/4AAQSkZJRgABAQ..."
+}
+
+### 9. Descargar imagen
+GET {{baseUrl}}/api/mascotas/{{idMascota}}/imagen
+Accept: image/jpeg
+
+### 10. Eliminar imagen
+DELETE {{baseUrl}}/api/mascotas/{{idMascota}}/imagen
+
+### 11. Subir video (MP4 H.264, máx. 30 MB, campo "archivo")
+PUT {{baseUrl}}/api/mascotas/{{idMascota}}/video
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="archivo"; filename="mascota.mp4"
+Content-Type: video/mp4
+
+< {{archivoVideo}}
+
+--WebAppBoundary--
+
+### 12. Descargar video (rangos HTTP habilitados)
+GET {{baseUrl}}/api/mascotas/{{idMascota}}/video
+Accept: video/mp4
+Range: bytes=0-1023
+
+### 13. Eliminar video
+DELETE {{baseUrl}}/api/mascotas/{{idMascota}}/video
+
+### 14. Eliminar mascota (también borra sus archivos)
+DELETE {{baseUrl}}/api/mascotas/{{idMascota}}

@@ -1,0 +1,11 @@
+﻿
+11-21 03:09:40.937  9484 10071 D HuellitasApi: --> DELETE http://10.0.2.2:5000/api/mascotas/12
+11-21 03:09:40.938  9484 10071 D HuellitasApi: --> END DELETE
+11-21 03:09:41.099  9484 10071 D HuellitasApi: <-- 204 No Content http://10.0.2.2:5000/api/mascotas/12 (160ms)
+11-21 03:09:41.101  9484 10071 D HuellitasApi: <-- END HTTP
+11-21 03:09:41.725  9484 10071 D HuellitasApi: --> GET http://10.0.2.2:5000/api/mascotas?page=1&pageSize=20
+11-21 03:09:41.729  9484 10071 D HuellitasApi: --> END GET
+11-21 03:09:41.989  9484 10071 D HuellitasApi: <-- 200 OK http://10.0.2.2:5000/api/mascotas?page=1&pageSize=20 (256ms)
+11-21 03:09:42.022  9484 10071 D HuellitasApi: <-- END HTTP (1706-byte body)
+
+
